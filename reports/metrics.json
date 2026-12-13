@@ -1,0 +1,346 @@
+{
+  "eda": {
+    "train_rows": 48000,
+    "validation_rows": 12000,
+    "train_dates": [
+      "2025-01-01",
+      "2025-10-31"
+    ],
+    "validation_dates": [
+      "2025-11-01",
+      "2025-12-31"
+    ],
+    "missing_weight": {
+      "train": 300,
+      "validation": 165
+    },
+    "missing_market_index": {
+      "train": 374,
+      "validation": 249
+    },
+    "negative_weight": {
+      "train": 292,
+      "validation": 145
+    },
+    "weight_at_cap_47500": {
+      "train": 1204,
+      "validation": 301
+    },
+    "distance_floor_70": 48,
+    "corrupted_labels": 677,
+    "corrupted_equals_rpm_rule_1p5_4": true,
+    "corrupted_low": 337,
+    "corrupted_high": 340,
+    "rpm_clean_p01_p99": [
+      1.7224409519526092,
+      2.987231762299347
+    ],
+    "rpm_by_equipment": {
+      "Dry Van": 2.046,
+      "Flatbed": 2.22,
+      "Reefer": 2.312
+    },
+    "cities_train": 64,
+    "unseen_cities_in_validation": [
+      "Allentown",
+      "Charlotte",
+      "Chicago",
+      "Jackson",
+      "Knoxville",
+      "Laredo",
+      "Norfolk",
+      "San Diego"
+    ],
+    "validation_rows_touching_unseen_city": 1447,
+    "duplicate_load_ids": 0
+  },
+  "backtest": {
+    "folds": [
+      {
+        "train_period": "2025-01-01 to 2025-08-31",
+        "holdout_period": "2025-09-01 to 2025-10-31",
+        "n_train": 37944,
+        "models": {
+          "Naive rate-per-mile baseline": {
+            "n": 9379,
+            "MAE": 82.77791507466316,
+            "RMSE": 112.9081694596174,
+            "MAPE_pct": 3.8165889791627925,
+            "MedianAPE_pct": 3.2419365858973896,
+            "bias_pct": -0.8143943952151452,
+            "R2": 0.9932594963831731
+          },
+          "XGBoost, no trend": {
+            "n": 9379,
+            "MAE": 49.09551052381099,
+            "RMSE": 67.41280059926746,
+            "MAPE_pct": 2.1643981264853704,
+            "MedianAPE_pct": 1.9411235061972096,
+            "bias_pct": -1.919869443075663,
+            "R2": 0.9975971517010802
+          },
+          "XGBoost, full linear trend": {
+            "n": 9379,
+            "MAE": 37.017007498795,
+            "RMSE": 52.67260837898517,
+            "MAPE_pct": 1.6544558920605306,
+            "MedianAPE_pct": 1.3797433296422084,
+            "bias_pct": 0.7113775776054878,
+            "R2": 0.9985330636710347,
+            "trend_beta_applied": 0.06656947111814768,
+            "trend_beta_estimated": 0.06656947111814768
+          },
+          "XGBoost, damped trend (final)": {
+            "n": 9379,
+            "MAE": 32.98652205652158,
+            "RMSE": 47.315824831463964,
+            "MAPE_pct": 1.4833561650111158,
+            "MedianAPE_pct": 1.203603017943416,
+            "bias_pct": -0.604837179798287,
+            "R2": 0.9988162651222926,
+            "trend_beta_applied": 0.03328473555907384,
+            "trend_beta_estimated": 0.06656947111814768
+          }
+        },
+        "final_model_on_all_labels_incl_corrupted": {
+          "n": 9523,
+          "MAE": 89.12685928793134,
+          "RMSE": 629.364849267108,
+          "MAPE_pct": 4.002712361049958,
+          "MedianAPE_pct": 1.2222082257749636,
+          "bias_pct": -0.6044339231629736,
+          "R2": 0.8299149702501485
+        }
+      },
+      {
+        "train_period": "2025-01-01 to 2025-06-30",
+        "holdout_period": "2025-07-01 to 2025-08-31",
+        "n_train": 28406,
+        "models": {
+          "Naive rate-per-mile baseline": {
+            "n": 9538,
+            "MAE": 87.12923630242632,
+            "RMSE": 120.21034080335903,
+            "MAPE_pct": 3.972307382605801,
+            "MedianAPE_pct": 3.362727316083741,
+            "bias_pct": -0.7973630473086095,
+            "R2": 0.9919949149459101
+          },
+          "XGBoost, no trend": {
+            "n": 9538,
+            "MAE": 64.66305777080767,
+            "RMSE": 100.3701481514498,
+            "MAPE_pct": 3.0218762940594615,
+            "MedianAPE_pct": 1.954252683396983,
+            "bias_pct": -1.8647966193501824,
+            "R2": 0.9944192646966216
+          },
+          "XGBoost, full linear trend": {
+            "n": 9538,
+            "MAE": 89.27628746925768,
+            "RMSE": 143.63589555454993,
+            "MAPE_pct": 3.5723605514202914,
+            "MedianAPE_pct": 2.6614885972820983,
+            "bias_pct": 2.7529608120076947,
+            "R2": 0.9885709991007712,
+            "trend_beta_applied": 0.12523722267707998,
+            "trend_beta_estimated": 0.12523722267707998
+          },
+          "XGBoost, damped trend (final)": {
+            "n": 9538,
+            "MAE": 62.51407971550937,
+            "RMSE": 102.73851913235083,
+            "MAPE_pct": 2.6815202727870315,
+            "MedianAPE_pct": 1.8095711140894803,
+            "bias_pct": 0.47889448344603297,
+            "R2": 0.9941527872357727,
+            "trend_beta_applied": 0.06261861133853999,
+            "trend_beta_estimated": 0.12523722267707998
+          }
+        },
+        "final_model_on_all_labels_incl_corrupted": {
+          "n": 9671,
+          "MAE": 114.21778995172482,
+          "RMSE": 623.1436434512855,
+          "MAPE_pct": 4.934825115563211,
+          "MedianAPE_pct": 1.8414438911504276,
+          "bias_pct": 0.4522797125998408,
+          "R2": 0.8252383613283845
+        }
+      },
+      {
+        "train_period": "2025-01-01 to 2025-04-30",
+        "holdout_period": "2025-05-01 to 2025-06-30",
+        "n_train": 18835,
+        "models": {
+          "Naive rate-per-mile baseline": {
+            "n": 9571,
+            "MAE": 146.97146531955576,
+            "RMSE": 195.79079104221762,
+            "MAPE_pct": 6.141838368759576,
+            "MedianAPE_pct": 5.812873190453556,
+            "bias_pct": -5.9270911546783465,
+            "R2": 0.9804941179954747
+          },
+          "XGBoost, no trend": {
+            "n": 9571,
+            "MAE": 38.47165756916571,
+            "RMSE": 61.36718451610058,
+            "MAPE_pct": 1.6408656148928498,
+            "MedianAPE_pct": 1.2811725079272354,
+            "bias_pct": -0.9842258418165235,
+            "R2": 0.9980837442639028
+          },
+          "XGBoost, full linear trend": {
+            "n": 9571,
+            "MAE": 42.67301293360328,
+            "RMSE": 63.51585092819556,
+            "MAPE_pct": 1.7758143723801283,
+            "MedianAPE_pct": 1.4780773790585473,
+            "bias_pct": 0.99044593999233,
+            "R2": 0.9979472062717984,
+            "trend_beta_applied": 0.13761300259698997,
+            "trend_beta_estimated": 0.13761300259698997
+          },
+          "XGBoost, damped trend (final)": {
+            "n": 9571,
+            "MAE": 33.90850891105003,
+            "RMSE": 52.97531836014128,
+            "MAPE_pct": 1.4323555170861328,
+            "MedianAPE_pct": 1.137201953444451,
+            "bias_pct": 0.009403143728092193,
+            "R2": 0.9985719999544201,
+            "trend_beta_applied": 0.06880650129849498,
+            "trend_beta_estimated": 0.13761300259698997
+          }
+        },
+        "final_model_on_all_labels_incl_corrupted": {
+          "n": 9696,
+          "MAE": 87.72442587940456,
+          "RMSE": 627.3992295897312,
+          "MAPE_pct": 3.720151572832727,
+          "MedianAPE_pct": 1.1551021190452448,
+          "bias_pct": 0.011760829113823881,
+          "R2": 0.835533842217256
+        }
+      }
+    ],
+    "random_kfold": {
+      "n": 47323,
+      "MAE": 26.983803972817043,
+      "RMSE": 39.80998214215436,
+      "MAPE_pct": 1.221377262285957,
+      "MedianAPE_pct": 0.969793816827123,
+      "bias_pct": -0.003238148399878438,
+      "R2": 0.9991351155134502
+    },
+    "unseen_city": {
+      "held_out_cities": [
+        "Providence",
+        "Austin",
+        "Albuquerque",
+        "Kansas City",
+        "Detroit",
+        "Dallas",
+        "Amarillo",
+        "Lubbock"
+      ],
+      "lanes_with_unseen_city": {
+        "n": 1718,
+        "MAE": 42.182240177182635,
+        "RMSE": 60.85271020350979,
+        "MAPE_pct": 1.8055678647537658,
+        "MedianAPE_pct": 1.4219129808670936,
+        "bias_pct": -0.782441842895207,
+        "R2": 0.9972874792135973
+      },
+      "lanes_with_seen_cities": {
+        "n": 7661,
+        "MAE": 32.29095814119326,
+        "RMSE": 47.11798378989708,
+        "MAPE_pct": 1.4586022967356445,
+        "MedianAPE_pct": 1.1882680338041118,
+        "bias_pct": -0.49564333178509623,
+        "R2": 0.9988944388064325
+      }
+    },
+    "permutation_importance": {
+      "distance": 64.15921860196929,
+      "gc_miles": 16.74095309171888,
+      "equipment": 3.187872168946094,
+      "quote_signal": 1.970609969733138,
+      "day_quote_signal": 1.082085898080501,
+      "weight": 0.8887096782461696,
+      "pickup_lon": 0.8706138391742908,
+      "delivery_lon": 0.865927753087324,
+      "pickup_lat": 0.1845178935371914,
+      "delivery_lat": 0.17570459709811548,
+      "market_index": 0.1451945215329149,
+      "day_market_index": 0.03153074142625134,
+      "market_index_missing": 0.00011363824427079727,
+      "weight_cap": 8.38891934693553e-05,
+      "weight_missing": 2.2352418847848554e-05
+    }
+  },
+  "final_model": {
+    "train_rows_used": 47323,
+    "trend_beta_estimated_per_year": 0.08216236640497801,
+    "trend_pct_per_year_estimated": 8.563206569578208,
+    "trend_damping": 0.5,
+    "trend_beta_applied_per_year": 0.041081183202489005,
+    "validation_pct_above_no_trend_model": {
+      "2025-11": 1.87,
+      "2025-12": 2.1
+    },
+    "validation_pct_above_no_trend_model_if_full_trend": {
+      "2025-11": 3.74,
+      "2025-12": 4.21
+    },
+    "day_effect_r2": 0.9118176970426669,
+    "coef_log_day_market_index": 0.16332725391928732,
+    "coef_log_day_quote_signal": 0.12963576139232047,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "params": {
+      "n_estimators": 2000,
+      "learning_rate": 0.03,
+      "max_depth": 8,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 5,
+      "tree_method": "hist",
+      "n_jobs": -1
+    },
+    "feature_importance_gain_share": {
+      "distance": 0.6669,
+      "gc_miles": 0.2462,
+      "pickup_lon": 0.0331,
+      "delivery_lon": 0.0218,
+      "equipment": 0.0187,
+      "quote_signal": 0.0088,
+      "pickup_lat": 0.0009,
+      "day_quote_signal": 0.0008,
+      "weight": 0.0008,
+      "delivery_lat": 0.0008,
+      "day_market_index": 0.0006,
+      "market_index": 0.0005,
+      "weight_missing": 0.0001,
+      "weight_cap": 0.0001,
+      "market_index_missing": 0.0001
+    }
+  },
+  "validation_predictions": {
+    "n": 12000,
+    "mean": 2337.5736133333335,
+    "min": 212.81,
+    "max": 6903.83
+  },
+  "december": {
+    "min": 807.0569387328776,
+    "max": 837.0847031106566,
+    "mean": 822.9028857764471
+  }
+}
